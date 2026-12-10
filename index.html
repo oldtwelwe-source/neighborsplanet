@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Соседи Планеты — научно-популярная студия о живой природе</title>
+<meta name="description" content="Соседи Планеты — студия научно-популярных фильмов о насекомых, птицах, растениях и животных. Выпуски на 20 языках.">
+<link rel="icon" href="лого.png">
+<style>
+@font-face { font-family: Oswald; src: url("шрифты/Oswald-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: Golos; src: url("шрифты/GolosText.ttf"); }
+:root { --paper: #F6F2E9; --card: #FCFAF4; --ink: #1D211C; --ochre: #96690F; --forest: #2F4135; --muted: #5E625A; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 18px/1.6 Golos, system-ui, sans-serif; }
+a { color: var(--ochre); }
+h1, h2, h3 { font-family: Oswald, sans-serif; font-weight: 600; line-height: 1.15; }
+h2 { font-size: 40px; margin-bottom: 12px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+section { padding: 88px 0; }
+.kicker { color: var(--ochre); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+.lead { color: var(--muted); max-width: 680px; }
+
+header { position: sticky; top: 0; z-index: 5; background: rgba(246,242,233,.92); backdrop-filter: blur(6px); border-bottom: 1px solid #E4DDCD; }
+header .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: Oswald; font-size: 22px; color: var(--ink); text-decoration: none; margin-right: auto; }
+.brand img { width: 36px; height: 36px; }
+nav a { color: var(--ink); text-decoration: none; font-size: 16px; margin-left: 22px; }
+nav a:hover { color: var(--ochre); }
+.btn { display: inline-block; background: var(--ochre); color: var(--card); text-decoration: none; padding: 12px 24px; border-radius: 6px; font-size: 16px; }
+
+.hero { background: var(--forest); color: var(--card); padding: 120px 0 104px; }
+.hero h1 { font-size: 76px; max-width: 820px; }
+.hero h1 span { color: #D9A441; }
+.hero p { color: #C9D1C6; font-size: 21px; max-width: 640px; margin: 22px 0 36px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 72px; border-top: 1px solid #4A5C4F; padding-top: 32px; }
+.stats b { display: block; font-family: Oswald; font-weight: 600; font-size: 44px; color: #D9A441; }
+.stats span { color: #C9D1C6; font-size: 15px; }
+
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.about p + p { margin-top: 16px; }
+.quote { background: var(--card); border-left: 4px solid var(--ochre); padding: 28px 32px; font-family: Oswald; font-size: 28px; line-height: 1.3; }
+
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 40px; counter-reset: s; }
+.step { background: var(--card); border-radius: 10px; padding: 24px 20px; }
+.step::before { counter-increment: s; content: "0" counter(s); font-family: Oswald; color: var(--ochre); font-size: 26px; }
+.step h3 { font-size: 20px; margin: 8px 0 6px; }
+.step p { font-size: 15px; color: var(--muted); line-height: 1.5; }
+
+.team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
+.member { background: var(--card); border-radius: 12px; overflow: hidden; }
+.member img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.member div { padding: 18px 22px 24px; }
+.member h3 { font-size: 22px; }
+.member .role { color: var(--ochre); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.member p { font-size: 15px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+
+.eps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+.ep { background: var(--card); border-radius: 10px; overflow: hidden; text-decoration: none; color: var(--ink); transition: transform .15s; }
+.ep:hover { transform: translateY(-3px); }
+.ep img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.ep div { padding: 14px 18px 18px; font-size: 16px; line-height: 1.4; }
+.ep small { display: block; color: var(--muted); margin-top: 6px; }
+
+.langs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.langs span { background: var(--card); border: 1px solid #E4DDCD; border-radius: 99px; padding: 6px 16px; font-size: 15px; }
+
+footer { background: var(--forest); color: #C9D1C6; padding: 56px 0; font-size: 15px; }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+footer b { font-family: Oswald; font-weight: 600; color: var(--card); font-size: 24px; }
+
+@media (max-width: 860px) {
+  nav { display: none; }
+  .hero h1 { font-size: 48px; }
+  .stats, .about, .steps, .team, .eps { grid-template-columns: 1fr 1fr; }
+  .about { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) { .stats, .steps, .team, .eps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="brand" href="#"><img src="лого.png" alt="">Соседи Планеты</a>
+  <nav><a href="#about">О проекте</a><a href="#how">Как мы работаем</a><a href="#team">Команда</a><a href="#episodes">Выпуски</a></nav>
+  <a class="btn" href="https://www.youtube.com/@NeighborsPlanet">YouTube</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker" style="color:#D9A441">Научно-популярная студия</div>
+  <h1>Всё самое интересное о наших <span>соседях по планете</span></h1>
+  <p>Мы снимаем фильмы о насекомых, птицах, растениях и животных: о тех, кто живёт рядом с нами, но о ком мы почти ничего не знаем.</p>
+  <a class="btn" href="https://www.youtube.com/@NeighborsPlanet">Смотреть выпуски</a>
+  <div class="stats">
+    <div><b>40+</b><span>фильмов</span></div>
+    <div><b>10 млн+</b><span>просмотров</span></div>
+    <div><b>20</b><span>языков</span></div>
+    <div><b>20 000+</b><span>соседей-подписчиков</span></div>
+  </div>
+</div></div>
+
+<section id="about"><div class="wrap about">
+  <div>
+    <div class="kicker">О проекте</div>
+    <h2>Скучная биология? Не у нас</h2>
+    <p>«Соседи Планеты» превращают биологию в увлекательные истории, которые помогают узнавать новое, расширять кругозор и смотреть на привычные вещи иначе.</p>
+    <p>Каждый выпуск — это 15–28 минут об одной большой теме: от ядовитых грибов и гигантских шершней до того, куда насекомые пропадают зимой. Без воды, без страшилок ради страшилок и с проверенными фактами.</p>
+  </div>
+  <div class="quote">Паук в углу ванной — тоже наш сосед. Мы просто рассказываем, кто он такой.</div>
+</div></section>
+
+<section id="how" style="background:var(--card)"><div class="wrap">
+  <div class="kicker">Как мы работаем</div>
+  <h2>Путь выпуска</h2>
+  <p class="lead">Над каждым фильмом работает вся студия, от первой гипотезы до последнего субтитра.</p>
+  <div class="steps">
+    <div class="step" style="background:var(--paper)"><h3>Сценарий</h3><p>Тема, структура и факты из научных источников.</p></div>
+    <div class="step" style="background:var(--paper)"><h3>Озвучка</h3><p>Живой голос автора, записанный в студии.</p></div>
+    <div class="step" style="background:var(--paper)"><h3>Иллюстрации</h3><p>Кадр за кадром: схемы, карты, сравнения.</p></div>
+    <div class="step" style="background:var(--paper)"><h3>Монтаж</h3><p>Звук, музыка и ритм, которые держат до финала.</p></div>
+    <div class="step" style="background:var(--paper)"><h3>Дубляж</h3><p>Перевод и озвучка ещё на 19 языков.</p></div>
+  </div>
+</div></section>
+
+<section id="team"><div class="wrap">
+  <div class="kicker">Команда</div>
+  <h2>Познакомьтесь со студией</h2>
+  <p class="lead">Небольшая команда, которая делает каждый выпуск. И один нейрожук.</p>
+  <div class="team">
+    <div class="member"><img src="команда/1.jpg" alt="Аркадий за ноутбуком"><div><span class="role">Главный сценарист</span><h3>Аркадий Лещёв</h3><p>Пишет быстрее, чем успевает заметить стикеры, которые на него клеят. Каждый факт — со ссылкой на источник.</p></div></div>
+    <div class="member"><img src="команда/2.jpg" alt="Пётр записывает озвучку под одеялом"><div><span class="role">Голос канала</span><h3>Пётр Берёзин</h3><p>Лучшая вокальная кабина — одеяло с розами. Проверено на сорока выпусках.</p></div></div>
+    <div class="member"><img src="команда/3.jpg" alt="Семён монтирует выпуск"><div><span class="role">Режиссёр монтажа</span><h3>Семён Гранов</h3><p>Обедает, не отрываясь от таймлайна. Крокодил на мониторе — коллега, а не обед.</p></div></div>
+    <div class="member"><img src="команда/4.jpg" alt="Женя клеит раскадровку на стену"><div><span class="role">Арт-директор</span><h3>Женя Ласточкина</h3><p>Стена офиса — её главный холст. Стремянку обещают купить с прошлой весны.</p></div></div>
+    <div class="member"><img src="команда/5.jpg" alt="Нейрожук в наушниках"><div><span class="role">Отдел дубляжа</span><h3>Нейрожук NP-1</h3><p>Переводит и озвучивает выпуски на 19 языков. Не пьёт кофе, не уходит в отпуск, любит, когда его гладят по панцирю.</p></div></div>
+    <div class="member"><img src="команда/6.jpg" alt="Генриетта рассматривает жука в банке"><div><span class="role">Научный редактор</span><h3>Генриетта Мохова</h3><p>Если факт не подтверждён тремя источниками, его нет в выпуске. Жуки в банке выпускаются после проверки.</p></div></div>
+  </div>
+</div></section>
+
+<section id="episodes" style="background:var(--card)"><div class="wrap">
+  <div class="kicker">Выпуски</div>
+  <h2>Самое популярное</h2>
+  <div class="eps">
+    <a class="ep" href="https://youtu.be/SGcVt2ZSmPM"><img src="https://i.ytimg.com/vi/SGcVt2ZSmPM/hqdefault.jpg" alt=""><div>ВСЕ грибы-убийцы и принцип работы их яда<small>1,3 млн просмотров</small></div></a>
+    <a class="ep" href="https://youtu.be/D5-7MM2E0YA"><img src="https://i.ytimg.com/vi/D5-7MM2E0YA/hqdefault.jpg" alt=""><div>ВСЕ паразиты, которых мы не зря боимся<small>1,1 млн просмотров</small></div></a>
+    <a class="ep" href="https://youtu.be/9uMLhyB3Wmg"><img src="https://i.ytimg.com/vi/9uMLhyB3Wmg/hqdefault.jpg" alt=""><div>Всё про опасных водных букашек<small>1,05 млн просмотров</small></div></a>
+    <a class="ep" href="https://youtu.be/Rztn6okW1wI"><img src="https://i.ytimg.com/vi/Rztn6okW1wI/hqdefault.jpg" alt=""><div>ВСЕ пауки, которых мы боимся (и зря)<small>940 тыс. просмотров</small></div></a>
+    <a class="ep" href="https://youtu.be/djd6_Yo2RLE"><img src="https://i.ytimg.com/vi/djd6_Yo2RLE/hqdefault.jpg" alt=""><div>Все насекомые, которых мы зря боимся<small>930 тыс. просмотров</small></div></a>
+    <a class="ep" href="https://youtu.be/kMn42bW7848"><img src="https://i.ytimg.com/vi/kMn42bW7848/hqdefault.jpg" alt=""><div>ВСЕ самые опасные животные каждого континента<small>670 тыс. просмотров</small></div></a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">По всему миру</div>
+  <h2>Говорим на 20 языках</h2>
+  <p class="lead">Фильмы выходят с дубляжом: соседи по планете есть везде, и зрители тоже.</p>
+  <div class="langs">
+    <span>Русский</span><span>English</span><span>Deutsch</span><span>Español</span><span>日本語</span><span>Português</span><span>Français</span><span>한국어</span><span>Italiano</span><span>Polski</span><span>Türkçe</span><span>العربية</span><span>Tiếng Việt</span><span>Bahasa Indonesia</span><span>Čeština</span><span>Magyar</span><span>Română</span><span>ไทย</span><span>Ελληνικά</span><span>繁體中文</span>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b>Соседи Планеты</b><br>Научно-популярная студия о живой природе</div>
+  <a class="btn" href="https://www.youtube.com/@NeighborsPlanet">Подписаться на YouTube</a>
+</div></footer>
+
+</body>
+</html>
